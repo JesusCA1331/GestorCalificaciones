@@ -23,6 +23,34 @@ var alumno7 = alumno1 with { Nombre = "Eduardo Juárez" };
 Console.WriteLine($"Original: {alumno1.Nombre} | Copia: {alumno7.Nombre}"); // Original: Eduardo | Copia: Eduardo Juárez
 
 
+
+
+//=================== Listas y Promedio  =============================
+
+var alumnos = new List<Alumno> { alumno1, alumno2, alumno3 };
+
+foreach (var alumno in alumnos) 
+{
+    int suma = 0;
+    foreach (var calificacion in alumno.Calificaciones)
+    {
+        suma += calificacion;
+    }
+    double promedio = (double)suma / alumno.Calificaciones.Count;
+
+    Console.WriteLine($"Alumno: {alumno.Nombre} ({alumno.Matricula})  Promedio: {promedio:F2}");
+}
+
+
+//=================== Modificar Listas  =============================
+alumno1.Calificaciones.Add(10);   // se agrega al ORIGINAL
+Console.WriteLine($"{alumno1.Nombre}: {string.Join(", ", alumno1.Calificaciones)}");
+
+alumno1.Calificaciones.Remove(7); // se elimina del ORIGINAL
+Console.WriteLine($"{alumno1.Nombre}: {string.Join(", ", alumno1.Calificaciones)}");   
+Console.WriteLine($"{alumno7.Nombre}: {string.Join(", ", alumno7.Calificaciones)}"); // Alumno 7 comparte la lista con alumno1, así que también se ve afectado por los cambios en la lista de calificaciones de alumno1
+
+
 //=================== Declaraciones de tipos: SIEMPRE al final =========================
 public record Alumno(string Nombre, int Matricula, List<int> Calificaciones);
 
