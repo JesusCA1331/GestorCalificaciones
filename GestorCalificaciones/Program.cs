@@ -1,1 +1,34 @@
-﻿Console.WriteLine("Hello, World!");
+﻿// =================== Crear Alumnos con Listas =========================
+var alumno1 = new Alumno("Eduardo", 21101, new List<int> { 8, 9, 7 });
+var alumno2 = new Alumno("Aldo", 21102, new List<int> { 10, 9, 9 });
+var alumno3 = new Alumno("Josué", 21103, new List<int> { 6, 5, 7 });
+
+// =================== Igualdad en Clases =============================
+var claseA = new AlumnoClase { Nombre = "Edgar", NumeroControl = 21104, Calificaciones = new List<int> { 9, 8, 7 } };
+var claseB = new AlumnoClase { Nombre = "Edgar", NumeroControl = 21104, Calificaciones = new List<int> { 9, 8, 7 } };
+Console.WriteLine($"Clases con los mismos datos: {claseA == claseB}");      // False
+
+//===================== Igualdad en records: los records comparan por valor y comparten la MISMA lista
+var listaCompartida = new List<int> { 10, 9, 8 };
+var alumno4 = new Alumno("Edgar", 21104, listaCompartida);
+var alumno5 = new Alumno("Edgar", 21104, listaCompartida);
+Console.WriteLine($"Records con lista COMPARTIDA: {alumno4 == alumno5}");   // True
+
+// ¡Trampa! Mismos números, lista NUEVA
+var alumno6 = new Alumno("Edgar", 21104, new List<int> { 10, 9, 8 });
+Console.WriteLine($"Records con listas DISTINTAS: {alumno4 == alumno6}");   // False
+
+// =================== Copia con 'with' ==============================
+var alumno7 = alumno1 with { Nombre = "Eduardo Juárez" };
+Console.WriteLine($"Original: {alumno1.Nombre} | Copia: {alumno7.Nombre}"); // Original: Eduardo | Copia: Eduardo Juárez
+
+
+//=================== Declaraciones de tipos: SIEMPRE al final =========================
+public record Alumno(string Nombre, int Matricula, List<int> Calificaciones);
+
+public class AlumnoClase
+{
+    public string Nombre { get; set; } = "";
+    public int NumeroControl { get; set; }
+    public List<int> Calificaciones { get; set; } = new();
+}
