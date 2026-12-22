@@ -3,6 +3,7 @@ var alumno1 = new Alumno("Eduardo", 21101, new List<int> { 8, 9, 7 });
 var alumno2 = new Alumno("Aldo", 21102, new List<int> { 10, 9, 9 });
 var alumno3 = new Alumno("Josué", 21103, new List<int> { 6, 5, 7 });
 
+
 // =================== Igualdad en Clases =============================
 var claseA = new AlumnoClase { Nombre = "Edgar", NumeroControl = 21104, Calificaciones = new List<int> { 9, 8, 7 } };
 var claseB = new AlumnoClase { Nombre = "Edgar", NumeroControl = 21104, Calificaciones = new List<int> { 9, 8, 7 } };
@@ -22,16 +23,18 @@ Console.WriteLine($"Records con listas DISTINTAS: {alumno4 == alumno6}");   // F
 var alumno7 = alumno1 with { Nombre = "Eduardo Juárez" };
 Console.WriteLine($"Original: {alumno1.Nombre} | Copia: {alumno7.Nombre}"); // Original: Eduardo | Copia: Eduardo Juárez
 
+// =================== Alumno Reprobado ==============================
+var alumnoReprobado = new Alumno("Karla", 21105, new List<int> { 5, 5, 5 });
 
 
 
 //=================== Listas y Promedio  =============================
 
-var alumnos = new List<Alumno> { alumno1, alumno2, alumno3 };
+var alumnos = new List<Alumno> { alumno1, alumno2, alumno3, alumnoReprobado };
 
 foreach (var alumno in alumnos) 
 {
-    int suma = 0;
+    //int suma = 0;
     // foreach (var calificacion in alumno.Calificaciones)
     //{
     //     suma += calificacion;
@@ -39,10 +42,22 @@ foreach (var alumno in alumnos)
     //double promedio = (double)suma / alumno.Calificaciones.Count;
     
     
+   
+
     double promedio = alumno.Calificaciones.Average();
 
-    Console.WriteLine($"Alumno: {alumno.Nombre} ({alumno.Matricula})  Promedio: {promedio:F2} calificaciín maxima: {alumno.Calificaciones.Max()} y mínima: {alumno.Calificaciones.Min()}");
+    Console.WriteLine($"Alumno: {alumno.Nombre} ({alumno.Matricula})  Promedio: {promedio:F2} calificacion maxima: {alumno.Calificaciones.Max()} y mínima: {alumno.Calificaciones.Min()}");
 }
+//==================== Reprobados ==========================
+
+var reprobados = alumnos.Where(a => a.Calificaciones.Average() < 6).ToList();
+
+foreach (var reprobado in reprobados)
+{
+    Console.WriteLine($"Alumno reprobado: {reprobado.Nombre} ({reprobado.Matricula}) Promedio: {reprobado.Calificaciones.Average():F2} calificacion maxima: {reprobado.Calificaciones.Max()} y mínima: {reprobado.Calificaciones.Min()}");
+}
+Console.WriteLine($"Total de reprobados: {reprobados.Count}");
+
 
 
 //=================== Modificar Listas  =============================
@@ -65,4 +80,3 @@ public class AlumnoClase
 }
 
 
-//=================== Tema: LINQ ==========
