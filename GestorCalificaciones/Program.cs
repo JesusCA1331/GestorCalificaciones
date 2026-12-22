@@ -32,13 +32,16 @@ var alumnos = new List<Alumno> { alumno1, alumno2, alumno3 };
 foreach (var alumno in alumnos) 
 {
     int suma = 0;
-    foreach (var calificacion in alumno.Calificaciones)
-    {
-        suma += calificacion;
-    }
-    double promedio = (double)suma / alumno.Calificaciones.Count;
+    // foreach (var calificacion in alumno.Calificaciones)
+    //{
+    //     suma += calificacion;
+    //}
+    //double promedio = (double)suma / alumno.Calificaciones.Count;
+    
+    
+    double promedio = alumno.Calificaciones.Average();
 
-    Console.WriteLine($"Alumno: {alumno.Nombre} ({alumno.Matricula})  Promedio: {promedio:F2}");
+    Console.WriteLine($"Alumno: {alumno.Nombre} ({alumno.Matricula})  Promedio: {promedio:F2} calificaciín maxima: {alumno.Calificaciones.Max()} y mínima: {alumno.Calificaciones.Min()}");
 }
 
 
@@ -60,3 +63,6 @@ public class AlumnoClase
     public int NumeroControl { get; set; }
     public List<int> Calificaciones { get; set; } = new();
 }
+
+
+//=================== Tema: LINQ ==========
