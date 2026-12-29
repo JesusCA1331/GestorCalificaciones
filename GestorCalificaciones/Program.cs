@@ -32,7 +32,7 @@ var alumnoReprobado = new Alumno("Karla", 21105, new List<int> { 5, 5, 5 });
 
 var alumnos = new List<Alumno> { alumno1, alumno2, alumno3, alumnoReprobado };
 
-foreach (var alumno in alumnos) 
+foreach (var alumno in alumnos)
 {
     //int suma = 0;
     // foreach (var calificacion in alumno.Calificaciones)
@@ -40,9 +40,9 @@ foreach (var alumno in alumnos)
     //     suma += calificacion;
     //}
     //double promedio = (double)suma / alumno.Calificaciones.Count;
-    
-    
-   
+
+
+
 
     double promedio = alumno.Calificaciones.Average();
 
@@ -65,8 +65,25 @@ alumno1.Calificaciones.Add(10);   // se agrega al ORIGINAL
 Console.WriteLine($"{alumno1.Nombre}: {string.Join(", ", alumno1.Calificaciones)}");
 
 alumno1.Calificaciones.Remove(7); // se elimina del ORIGINAL
-Console.WriteLine($"{alumno1.Nombre}: {string.Join(", ", alumno1.Calificaciones)}");   
+Console.WriteLine($"{alumno1.Nombre}: {string.Join(", ", alumno1.Calificaciones)}");
 Console.WriteLine($"{alumno7.Nombre}: {string.Join(", ", alumno7.Calificaciones)}"); // Alumno 7 comparte la lista con alumno1, así que también se ve afectado por los cambios en la lista de calificaciones de alumno1
+
+
+//================== Ranking de Alumnos =========================
+// Predicción: Aldo, Eduardo, Josué, Karla
+// (Eduardo sale con 9.00 porque arriba le agregamos un 10 y le quitamos el 7)
+int posicion = 1;
+foreach (var alumno in alumnos.OrderByDescending(a => a.Calificaciones.Average()))
+{
+    Console.WriteLine($"Tu posición {posicion}. Alumno: {alumno.Nombre} ({alumno.Matricula}) Promedio: {alumno.Calificaciones.Average():F2}");
+    posicion++;
+}
+
+
+//================== Mejor del grupo =========================
+var mejorAlumno = alumnos.OrderByDescending(a => a.Calificaciones.Average()).First();
+Console.WriteLine($"Mejor Alumno: {mejorAlumno.Nombre} ({mejorAlumno.Matricula}) Promedio: {mejorAlumno.Calificaciones.Average():F2}");
+
 
 
 //=================== Declaraciones de tipos: SIEMPRE al final =========================
