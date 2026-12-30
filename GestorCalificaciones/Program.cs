@@ -99,6 +99,17 @@ bool algunAlumnoSaco0 = alumnos.Any(a => a.Calificaciones.Any(c => c == 0));
 Console.WriteLine($"¿Algún alumno sacó 0? {algunAlumnoSaco0}");     // No hay alumnos con 0, así que es false
 
 
+//====================== Ejecución diferida =========================================
+
+var consultaReprobados = alumnos.Where(a => a.Calificaciones.Average() < 6);
+var fotoReprobados = alumnos.Where(a => a.Calificaciones.Average() < 6).ToList();
+var alumno8 = new Alumno("Victor", 21108, new List<int> { 4, 5, 3 });
+alumnos.Add(alumno8);
+
+Console.WriteLine($"Total de reprobados (ejecución diferida): {consultaReprobados.Count()}");  // 2
+Console.WriteLine($"Total de reprobados (foto): {fotoReprobados.Count}");  // 1
+
+
 //=================== Declaraciones de tipos: SIEMPRE al final ======================
 public record Alumno(string Nombre, int Matricula, List<int> Calificaciones);
 
