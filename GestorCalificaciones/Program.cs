@@ -1,4 +1,6 @@
 ﻿// =================== Crear Alumnos con Listas =========================
+using System.Runtime.InteropServices;
+
 var alumno1 = new Alumno("Eduardo", 21101, new List<int> { 8, 9, 7 });
 var alumno2 = new Alumno("Aldo", 21102, new List<int> { 10, 9, 9 });
 var alumno3 = new Alumno("Josué", 21103, new List<int> { 6, 5, 7 });
@@ -85,8 +87,19 @@ var mejorAlumno = alumnos.OrderByDescending(a => a.Calificaciones.Average()).Fir
 Console.WriteLine($"Mejor Alumno: {mejorAlumno.Nombre} ({mejorAlumno.Matricula}) Promedio: {mejorAlumno.Calificaciones.Average():F2}");
 
 
+//================== Preguntas con Any ============================
 
-//=================== Declaraciones de tipos: SIEMPRE al final =========================
+bool hayReprobados = alumnos.Any(a => a.Calificaciones.Average() < 6);
+Console.WriteLine($"¿Hay reprobados? {hayReprobados}");     // Sí hay reprobados Karla, así que es true
+
+bool algunAlumnoSaco10 = alumnos.Any(a => a.Calificaciones.Any(c => c == 10));
+Console.WriteLine($"¿Algún alumno sacó 10? {algunAlumnoSaco10}");       // Sí Aldo, así que la es true
+
+bool algunAlumnoSaco0 = alumnos.Any(a => a.Calificaciones.Any(c => c == 0));
+Console.WriteLine($"¿Algún alumno sacó 0? {algunAlumnoSaco0}");     // No hay alumnos con 0, así que es false
+
+
+//=================== Declaraciones de tipos: SIEMPRE al final ======================
 public record Alumno(string Nombre, int Matricula, List<int> Calificaciones);
 
 public class AlumnoClase
